@@ -1,0 +1,11 @@
+
+                <p>uMatrix does not collect any data of any kind.</p>
+<ul>
+<li>uMatrix has no home server.</li>
+<li>uMatrix doesn't embed any kind of analytic hooks in its code.</li>
+</ul>
+<p>The only time uMatrix connects to a remote server is to update the hosts files and other related assets. If you disable auto-update in the <em>"Hosts files"</em> pane in the dashboard, uMatrix will not connect to any remote server, unless you click <em>"Update now"</em> and only if there are assets deemed "out of date".</p>
+<p>The project is currently hosted on <code>github.com</code>, which is owned by GitHub, Inc., and thus is unrelated to uMatrix.</p>
+<p>That is all.</p>
+
+              
