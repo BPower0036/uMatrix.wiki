@@ -14,7 +14,7 @@ These are the differences:
 
 Since hosts-files, and thus main-blocked and asset-viewer are not necessary since we have uBlock Origin + recipe manager also not very usefull seems to me I have deleted those.
 
-## Content
+## Contents
 
 * [Privacy policy](https://github.com/BPower0036/uMatrix/wiki/Privacy-policy)
 * [Permissions](https://github.com/BPower0036/uMatrix/wiki/Permissions)
