@@ -1,0 +1,57 @@
+
+                <p>Rules are used in a broad sense here: let's rather call them "directives". Most directives will be rules, hence I used <em>"My rules"</em> in the dashboard.</p>
+<p>Each line is a directive. Empty lines will be skipped.</p>
+<p>The <code>#</code> character can be used for commenting, and for each line, the parser will ignore the first occurrence of <code>#</code> and everything following it.</p>
+<p>A directive starts with a directive keyword, immediately followed by the <code>:</code> which character is used to tell a parser that we are dealing with a directive keyword.</p>
+<p>There are currently two directives: <code>rule:</code> and <code>matrix:</code>. However, the <code>rule:</code> directive can be omitted, because it is implicit when there is no directive. Since most directives will be rules, it would be inconvenient to be forced to use <code>rule:</code> for each rule.</p>
+<p>In the documentation below the square brackets (<code>[]</code>) are used to denote optional fields. Curly brackets (<code>{}</code>) are used to denote what should appear at a specific position.</p>
+<h4>
+<a id="user-content-directive-rule-syntax" class="anchor" href="#directive-rule-syntax" aria-hidden="true"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Directive <code>rule:</code> syntax</h4>
+<blockquote>
+<p><em>source hostname</em> {white spaces} <em>destination hostname</em> {white spaces} [<em>request type</em> {white spaces} [<em>action</em>]]</p>
+</blockquote>
+<p><code>rule:</code> is implicit, you don't have to use it (actually, currently the parser will not work if you use it...)</p>
+<p>White spaces can be any number of space character or tab character.</p>
+<p><strong>source hostname</strong> is the context from which a net request is made, also known as the "scope". <code>*</code> can be used to denote "any context", aka the <em>global scope</em>.</p>
+<p><strong>destination hostname</strong> is where the net request is destined. <code>*</code> can be used to denote "any destination".</p>
+<p><strong>request type</strong> is the type of the net request. If omitted, the <code>*</code> type is assumed and means "any type".</p>
+<p><strong>action</strong> is what to do when a net request matches <em>source hostname</em>, <em>destination hostname</em> and <em>request type</em>. Currently, the actions supported are:</p>
+<ul>
+<li>
+<code>block</code>: the request will be prevented (often referred as "blacklisted")</li>
+<li>
+<code>allow</code>: the request will be allowed (often referred as "whitelisted")</li>
+<li>
+<code>inherit</code>: the action will be inherited from another cell in the matrix, as per cell inheritance logic. It's what is often referred as "graylisted".</li>
+</ul>
+<p>If <em>action</em> is omitted, <code>allow</code> is used -- because uMatrix is naturally deny-default mode at heart.</p>
+<p>For both source and destination, matching is hierarchical: a rule for a domain will be matched by all subdomains (except if another rule match for the subdomain).</p>
+<h5>
+<a id="user-content-order-of-precedence" class="anchor" href="#order-of-precedence" aria-hidden="true"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Order of precedence</h5>
+<p>General principle: more specific rule overrides less specific rule. Precedence is defined in <code>evaluateCellZXY</code> method (see <a href="https://github.com/gorhill/uMatrix/blob/master/src/js/matrix.js">matrix.js</a>).</p>
+<p>Priority order is following: matrix-off &gt; srcHostname &gt; desHostname &gt; type</p>
+<p>The order of rules doesn't matter. It is undefined what the rule will have effect among the rules with the same priority.</p>
+<h5>
+<a id="user-content-examples-of-rules" class="anchor" href="#examples-of-rules" aria-hidden="true"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Examples of rules</h5>
+<p>Forbid all requests to <code>facebook.net</code>, but allow all net requests of any type to <code>facebook.net</code> only when they are made from within <code>facebook.com</code> context:</p>
+<p><code>* facebook.net * block</code><br>
+<code>facebook.com facebook.net * allow</code><br></p>
+<p>or</p>
+<p><code>* facebook.net * block</code><br>
+<code>facebook.com facebook.net *</code><br></p>
+<p>or</p>
+<p><code>* facebook.net * block</code><br>
+<code>facebook.com facebook.net</code></p>
+<p>The above rules all accomplish the same thing, as per default values.</p>
+<p>Subdomains will also match, so <code>www.facebook.net</code> will also be filtered except from any subdomain of <code>facebook.com</code>.</p>
+<h4>
+<a id="user-content-directive-matrix-off-syntax" class="anchor" href="#directive-matrix-off-syntax" aria-hidden="true"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Directive <code>matrix-off:</code> syntax</h4>
+<p>Disable or enable matrix filtering for a specific scope. Syntax:</p>
+<blockquote>
+<p><code>matrix-off:</code> {white spaces} <em>source hostname</em> {white spaces} <em>state</em></p>
+</blockquote>
+<p><strong>source hostname</strong> is the context for which matrix filtering needs to be toggled on or off.</p>
+<p><strong>state</strong> can be one of <code>true</code> or <code>false</code> keyword.</p>
+<p>Reminder: narrower scopes inherit the matrix-filtering switch state from broader scopes. So if you disable matrix-filtering in the global scope (<code>*</code>), then matrix-filtering will be turned off for all scopes, unless a scope has an explicit override of the matrix-filtering switch.</p>
+
+              
