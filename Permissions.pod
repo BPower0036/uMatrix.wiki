@@ -1,0 +1,59 @@
+
+                <p>uMatrix requires the following permissions to work properly:</p>
+<div class="snippet-clipboard-content position-relative overflow-auto"><pre class="notranslate"><code class="notranslate">"permissions": [
+    "browsingData",
+    "cookies",
+    "privacy",
+    "storage",
+    "tabs",
+    "unlimitedStorage",
+    "webNavigation",
+    "webRequest",
+    "webRequestBlocking",
+    "&lt;all_urls&gt;"
+],
+</code></pre><div class="zeroclipboard-container position-absolute right-0 top-0">
+    <clipboard-copy aria-label="Copy" class="ClipboardButton btn js-clipboard-copy m-2 p-0 tooltipped-no-delay" data-copy-feedback="Copied!" data-tooltip-direction="w" value="&quot;permissions&quot;: [
+    &quot;browsingData&quot;,
+    &quot;cookies&quot;,
+    &quot;privacy&quot;,
+    &quot;storage&quot;,
+    &quot;tabs&quot;,
+    &quot;unlimitedStorage&quot;,
+    &quot;webNavigation&quot;,
+    &quot;webRequest&quot;,
+    &quot;webRequestBlocking&quot;,
+    &quot;<all_urls>&quot;
+]," tabindex="0" role="button">
+      <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-copy js-clipboard-copy-icon m-2">
+    <path fill-rule="evenodd" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z"></path><path fill-rule="evenodd" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z"></path>
+</svg>
+      <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-check js-clipboard-check-icon color-fg-success d-none m-2">
+    <path fill-rule="evenodd" d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"></path>
+</svg>
+    </clipboard-copy>
+  </div></div>
+<ul>
+<li>
+<a href="https://developer.chrome.com/extensions/browsingData" rel="nofollow"><strong>browsingData</strong></a>: to allow <a href="http://developer.chrome.com/extensions/browsingData#method-removeCache" rel="nofollow">clearing the browser cache</a>.</li>
+<li>
+<a href="https://developer.chrome.com/extensions/cookies" rel="nofollow"><strong>cookies</strong></a>: to allow the report and removed blocked cookies.</li>
+<li>
+<a href="https://developer.chrome.com/extensions/privacy" rel="nofollow"><strong>privacy</strong></a> (<a href="https://github.com/gorhill/uMatrix/commit/bbfef4f6cfa6ffe3697fc40ba39fd1b19d54eb01">introduced in 0.9.1.2</a>): for uMatrix to be able to disable the setting <em>"Prefetch resources to load pages more quickly"</em>. This is to ensure your IP address do not leak to the remote servers of blocked network requests.</li>
+<li>
+<a href="https://developer.chrome.com/extensions/storage" rel="nofollow"><strong>storage</strong></a>: to store your own whitelist/blacklist domains/objects and all other settings.</li>
+<li>
+<a href="https://developer.chrome.com/extensions/tabs" rel="nofollow"><strong>tabs</strong></a>: to enable forcing a reload of the content of a tab (when the content of the whitelist/blacklist change).</li>
+<li>
+<a href="https://developers.google.com/chrome/whitepapers/storage#unlimited" rel="nofollow"><strong>unlimitedStorage</strong></a>: to allow a user to update various assets used by uMatrix (like preset blacklists, preset recipes, etc.) by fetching the latest versions from Github and saving them locally.</li>
+<li>
+<a href="http://developer.chrome.com/extensions/webNavigation" rel="nofollow"><strong>webNavigation</strong></a>: to listen to <a href="http://developer.chrome.com/extensions/webNavigation.html#event-onBeforeNavigate" rel="nofollow">onBeforeNavigate</a> events in order to set up uMatrix's internal data structure for a specific web page.</li>
+<li>
+<a href="http://developer.chrome.com/extensions/webRequest" rel="nofollow"><strong>webRequest</strong></a>: to allow intercepting all requests in order to inspect them.</li>
+<li>
+<a href="http://developer.chrome.com/extensions/webRequest#manifest" rel="nofollow"><strong>webRequestBlocking</strong></a>: to be able to block a request if the object of the request is blacklisted.</li>
+<li>
+<code>&lt;all_urls&gt;</code>: to be able to inspect network requests for all URLs (<code>http:</code>, <code>https:</code>, <code>ws:</code>, <code>wss:</code>, <code>data:</code>, etc.) -- necessary in order to decide whether a network request should be blocked.</li>
+</ul>
+
+              
