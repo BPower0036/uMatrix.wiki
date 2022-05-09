@@ -23,6 +23,7 @@ Since hosts-files, and thus main-blocked and asset-viewer are not necessary sinc
 * [Raw settings](https://github.com/BPower0036/uMatrix/wiki/Raw-settings)
 * [Scope selector](https://github.com/BPower0036/uMatrix/wiki/Scope-selector)
 * [Cookies](https://github.com/BPower0036/uMatrix/wiki/Cookies)
+* [Privileged Pages](https://github.com/BPower0036/uMatrix/wiki/Privileged-Pages)
 * [FAQ](https://github.com/BPower0036/uMatrix/wiki/FAQ)
 
 See for more [gorhill's uMatrix wiki](https://github.com/gorhill/uMatrix/wiki/)
