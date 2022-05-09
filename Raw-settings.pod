@@ -1,0 +1,122 @@
+
+                <p>These settings are for users who want to further customize the behavior or appearance of uMatrix.</p>
+<p>Keep in mind that any of these raw settings may be removed in the future, more may be added, or existing ones may become mainstream settings with a dedicated UI. Some of these raw settings may exist for experimental purpose only.</p>
+<p>To restore any one setting to its original built-in value, just remove the whole setting.</p>
+<hr>
+<h4>
+<a id="user-content-contributormode" class="anchor" href="#contributormode" aria-hidden="true"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a><code>contributorMode</code>
+</h4>
+<p>[TODO]</p>
+<hr>
+<h4>
+<a id="user-content-disablecspreportinjection" class="anchor" href="#disablecspreportinjection" aria-hidden="true"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a><code>disableCSPReportInjection</code>
+</h4>
+<ul>
+<li>Type: boolean</li>
+<li>
+<code>false</code> (default): do inject a <code>Content-Security-Policy-Report-Only</code> header in response headers, as needed.</li>
+<li>
+<code>true</code>: never inject a <code>Content-Security-Policy-Report-Only</code> header in response headers.
+<ul>
+<li>Disabling the injection of <code>Content-Security-Policy-Report-Only</code> will render uMatrix unable to report to you whether web workers are used by a web page when these are not to be blocked.</li>
+</ul>
+</li>
+</ul>
+<p>The <code>Content-Security-Policy-Report-Only</code> is currently injected by uMatrix to detect the use of web workers on a site, when web workers are not forbidden.</p>
+<p>The main purpose of this setting is to serve as a workaround for <a href="https://github.com/gorhill/uMatrix/issues/912">issue #912</a>. This setting may go away whenever the <a href="https://bugs.chromium.org/p/chromium/issues/detail?id=801237" rel="nofollow">root issue</a> is resolved in Chromium.</p>
+<hr>
+<h4>
+<a id="user-content-enforceescapedfragment" class="anchor" href="#enforceescapedfragment" aria-hidden="true"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a><code>enforceEscapedFragment</code>
+</h4>
+<ul>
+<li>Type: boolean (default to <code>true</code>)</li>
+</ul>
+<p>Whether uMatrix should replace an instance of <code>#!</code> to <code>?_escaped_fragment_=</code> in a document URL when first-party scripts are blocked.</p>
+<p>See <a href="https://github.com/gorhill/uMatrix/issues/940">issue #940</a> for details.</p>
+<hr>
+<h4>
+<a id="user-content-frameplaceholder" class="anchor" href="#frameplaceholder" aria-hidden="true"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a><code>framePlaceholder</code>
+</h4>
+<ul>
+<li>Type: boolean</li>
+<li>
+<code>true</code>: replace non-collapsed blocked frame with a placeholder.</li>
+<li>
+<code>false</code> (default): do not replace non-collapsed blocked frame with a placeholder.</li>
+</ul>
+<hr>
+<h4>
+<a id="user-content-frameplaceholderbackground" class="anchor" href="#frameplaceholderbackground" aria-hidden="true"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a><code>framePlaceholderBackground</code>
+</h4>
+<ul>
+<li>Type: string</li>
+<li>
+<code>default</code> (default): use the background value from <code>placeholderBackground</code>.</li>
+<li>Otherwise a valid CSS <code>background</code> property value to be used as is.</li>
+</ul>
+<hr>
+<h4>
+<a id="user-content-frameplaceholderdocument" class="anchor" href="#frameplaceholderdocument" aria-hidden="true"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a><code>framePlaceholderDocument</code>
+</h4>
+<ul>
+<li>Type: string</li>
+<li>An HTML document source with no newline character.</li>
+</ul>
+<hr>
+<h4>
+<a id="user-content-imageplaceholder" class="anchor" href="#imageplaceholder" aria-hidden="true"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a><code>imagePlaceholder</code>
+</h4>
+<ul>
+<li>Type: boolean</li>
+<li>
+<code>true</code>: replace non-collapsed blocked image with a placeholder.</li>
+<li>
+<code>false</code> (default): do not replace non-collapsed blocked image with a placeholder.</li>
+</ul>
+<p>Use <code>false</code> to prevent the use of placeholder for blocked images and thus eliminate the ability of image placeholder styling information to be used as fingerprint information.</p>
+<hr>
+<h4>
+<a id="user-content-imageplaceholderbackground" class="anchor" href="#imageplaceholderbackground" aria-hidden="true"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a><code>imagePlaceholderBackground</code>
+</h4>
+<ul>
+<li>Type: string</li>
+<li>
+<code>default</code> (default): use the background value from <code>placeholderBackground</code>.</li>
+<li>Otherwise a valid CSS <code>background</code> property value to be used as is.</li>
+</ul>
+<p>Note that using a custom value for image placeholder can make you fingerprintable.</p>
+<hr>
+<h4>
+<a id="user-content-imageplaceholderborder" class="anchor" href="#imageplaceholderborder" aria-hidden="true"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a><code>imagePlaceholderBorder</code>
+</h4>
+<ul>
+<li>Type: string</li>
+<li>
+<code>default</code> (default): : use the border value from <code>placeholderBorder</code>.</li>
+<li>Otherwise a valid CSS <code>border</code> property value to be used as is.</li>
+</ul>
+<p>Note that using a custom value for image placeholder can make you fingerprintable.</p>
+<hr>
+<h4>
+<a id="user-content-placeholderbackground" class="anchor" href="#placeholderbackground" aria-hidden="true"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a><code>placeholderBackground</code>
+</h4>
+<ul>
+<li>Type: string</li>
+<li>Default value is an internal CSS background value.</li>
+<li>Otherwise a valid CSS background property to be used as placeholder background.</li>
+</ul>
+<p>Override this value if you want to customize the background value for all placeholders.</p>
+<p>Note that using a custom value for image placeholder can make you fingerprintable.</p>
+<hr>
+<h4>
+<a id="user-content-placeholderborder" class="anchor" href="#placeholderborder" aria-hidden="true"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a><code>placeholderBorder</code>
+</h4>
+<ul>
+<li>Type: string</li>
+<li>Default value is an internal CSS border value.</li>
+<li>Otherwise a valid CSS border property to be used as placeholder background.</li>
+</ul>
+<p>Override this value if you want to customize the border value for all placeholders.</p>
+<p>Note that using a custom value for image placeholder can make you fingerprintable.</p>
+
+              
