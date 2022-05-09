@@ -30,6 +30,6 @@ referrer-spoof: * false
 <code>matrix-off: localhost true</code> removed, <code>noscript-spoof</code> and <code>referrer-spoof</code> added in <a href="https://github.com/gorhill/uMatrix/releases/tag/1.2.0">1.2.0</a>
 </li>
 </ul>
-<p>Some of the rules above are important to ensure proper operation of uMatrix and of your browser. Remove them at your own risk.</p>
+<p>Some of the rules above are important to ensure proper operation of uMatrix and of your browser. Remove them at your own risk.</p>                <p>For your reference this is how it was in the original uMatrix and it is now: <a href="https://github.com/BPower0036/uMatrix/compare/1.1.1...1.2.0#diff-9e182f9ac462e33092fc2dee09b348bc0217dc61c896f97ca796e323e5aa1e12">my changes</a></p>
 
               
