@@ -1,0 +1,76 @@
+
+                <p>Privileged Pages are the webpages that browser-developers consider as an entitled webpage/s where extensions are tasked to not work/have their functionality ceased entirely.</p>
+<p>For Chromium<sup>1</sup>:</p>
+<div class="snippet-clipboard-content position-relative overflow-auto"><pre class="notranslate"><code class="notranslate">chrome.google.com/webstore/*
+</code></pre><div class="zeroclipboard-container position-absolute right-0 top-0">
+    <clipboard-copy aria-label="Copy" class="ClipboardButton btn js-clipboard-copy m-2 p-0 tooltipped-no-delay" data-copy-feedback="Copied!" data-tooltip-direction="w" value="chrome.google.com/webstore/*" tabindex="0" role="button">
+      <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-copy js-clipboard-copy-icon m-2">
+    <path fill-rule="evenodd" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z"></path><path fill-rule="evenodd" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z"></path>
+</svg>
+      <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-check js-clipboard-check-icon color-fg-success d-none m-2">
+    <path fill-rule="evenodd" d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"></path>
+</svg>
+    </clipboard-copy>
+  </div></div>
+<ul>
+<li>On the aformentioned domain, all Chromium/Chrome extensions will cease their functionality.</li>
+</ul>
+<p>For Firefox<sup>2</sup>:</p>
+<div class="snippet-clipboard-content position-relative overflow-auto"><pre class="notranslate"><code class="notranslate">accounts-static.cdn.mozilla.net
+accounts.firefox.com
+addons.cdn.mozilla.net
+addons.mozilla.org
+api.accounts.firefox.com
+content.cdn.mozilla.net
+content.cdn.mozilla.net
+discovery.addons.mozilla.org
+input.mozilla.org
+install.mozilla.org
+oauth.accounts.firefox.com
+profile.accounts.firefox.com
+support.mozilla.org
+sync.services.mozilla.com
+testpilot.firefox.com
+</code></pre><div class="zeroclipboard-container position-absolute right-0 top-0">
+    <clipboard-copy aria-label="Copy" class="ClipboardButton btn js-clipboard-copy m-2 p-0 tooltipped-no-delay" data-copy-feedback="Copied!" data-tooltip-direction="w" value="accounts-static.cdn.mozilla.net
+accounts.firefox.com
+addons.cdn.mozilla.net
+addons.mozilla.org
+api.accounts.firefox.com
+content.cdn.mozilla.net
+content.cdn.mozilla.net
+discovery.addons.mozilla.org
+input.mozilla.org
+install.mozilla.org
+oauth.accounts.firefox.com
+profile.accounts.firefox.com
+support.mozilla.org
+sync.services.mozilla.com
+testpilot.firefox.com" tabindex="0" role="button">
+      <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-copy js-clipboard-copy-icon m-2">
+    <path fill-rule="evenodd" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z"></path><path fill-rule="evenodd" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z"></path>
+</svg>
+      <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-check js-clipboard-check-icon color-fg-success d-none m-2">
+    <path fill-rule="evenodd" d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"></path>
+</svg>
+    </clipboard-copy>
+  </div></div>
+<ul>
+<li>
+<p>Just like Chrome, Firefox's WebExtensions will also cease to work on these aformentioned domains.</p>
+</li>
+<li>
+<p>To allow WebExtensions in Firefox to run on these pages(at your own risk), open <code>about:config</code> and modify the following <sup>3</sup> :</p>
+<ul>
+<li>Set <code>extensions.webextensions.restrictedDomains</code> to be an empty string.<sup>4</sup>
+</li>
+<li>Set <code>privacy.resistFingerprinting.block_mozAddonManager</code> to <code>true</code>.<sup>5</sup> (must be manually created by right clicking and selecting <em>New &gt; Boolean</em><sup>3</sup>)</li>
+</ul>
+</li>
+</ul>
+<hr>
+<p>[1] <a href="https://stackoverflow.com/questions/11613371/chrome-extension-content-script-on-https-chrome-google-com-webstore/11614440#11614440" rel="nofollow">stackoverflow.com</a>, <a href="https://chromium.googlesource.com/chromium/src/+/ba355f657a607c74f0de82ad925a4dc1a7c9a95b/chrome/common/extensions/chrome_extensions_client.cc#235" rel="nofollow">chrome_extensions_client.cc</a>, <a href="https://chromium.googlesource.com/chromium/src/+/ba355f657a607c74f0de82ad925a4dc1a7c9a95b/extensions/common/extension_urls.cc#33" rel="nofollow">extension_urls.cc</a></p>
+<p>[2] <a href="https://hg.mozilla.org/mozilla-central/rev/39e131181d44" rel="nofollow">code change</a>, <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1415644" rel="nofollow">bug report</a></p>
+<p>[3] <a href="https://www.ghacks.net/2017/10/27/how-to-enable-firefox-webextensions-on-mozilla-websites/" rel="nofollow">https://www.ghacks.net/2017/10/27/how-to-enable-firefox-webextensions-on-mozilla-websites/</a></p>
+<p>[4]  <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1445663#ch-3" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=1445663#ch-3</a></p>
+<p>[5] <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1310082#c24" rel="nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=1310082#c24</a></p>
